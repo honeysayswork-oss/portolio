@@ -6,7 +6,7 @@
   <style>
     @page {
       size: A4;
-      margin: 14mm 16mm;
+      margin: 12mm 14mm;
     }
     * {
       box-sizing: border-box;
@@ -15,33 +15,52 @@
     }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      color: #1e293b;
-      line-height: 1.5;
+      color: #0f172a;
+      line-height: 1.45;
       background: #ffffff;
-      font-size: 11pt;
+      font-size: 10pt;
     }
     .header {
-      border-bottom: 2px solid #0284c7;
-      padding-bottom: 12px;
-      margin-bottom: 18px;
+      border-bottom: 2.5px solid #0284c7;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
     }
     .badge {
       display: inline-block;
-      padding: 2px 8px;
-      font-size: 9pt;
-      font-weight: 600;
+      padding: 3px 9px;
+      font-size: 8.5pt;
+      font-weight: 700;
       border-radius: 4px;
-      background: #e0f2fe;
-      color: #0369a1;
+      background: #0284c7;
+      color: #ffffff;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.6px;
       margin-bottom: 6px;
     }
     h1 {
-      font-size: 18pt;
+      font-size: 17pt;
       color: #0f172a;
       font-weight: 800;
-      line-height: 1.2;
+      line-height: 1.15;
+      letter-spacing: -0.3px;
+    }
+    .project-overview-box {
+      margin-top: 10px;
+      padding: 10px 14px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #0284c7;
+      border-radius: 6px;
+      font-size: 9.5pt;
+      color: #334155;
+    }
+    .project-overview-box h2 {
+      font-size: 10pt;
+      font-weight: 800;
+      color: #0f172a;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
     }
     .meta-grid {
       display: grid;
@@ -49,112 +68,144 @@
       gap: 8px;
       margin-top: 10px;
       padding: 8px 12px;
-      background: #f8fafc;
+      background: #f1f5f9;
       border: 1px solid #e2e8f0;
       border-radius: 6px;
-      font-size: 9.5pt;
+      font-size: 9pt;
     }
     .meta-item strong {
-      color: #475569;
+      color: #64748b;
       display: block;
-      font-size: 8pt;
+      font-size: 7.5pt;
       text-transform: uppercase;
+      letter-spacing: 0.5px;
     }
     .meta-item span {
       color: #0f172a;
-      font-weight: 600;
+      font-weight: 700;
     }
     .step-card {
-      margin-bottom: 14px;
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
+      margin-bottom: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
       background: #ffffff;
       overflow: hidden;
       page-break-inside: avoid;
     }
     .step-header {
-      background: #f1f5f9;
-      padding: 8px 14px;
+      background: #f8fafc;
+      padding: 7px 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       border-bottom: 1px solid #e2e8f0;
     }
     .step-title {
-      font-weight: 700;
-      font-size: 11pt;
+      font-weight: 800;
+      font-size: 10.5pt;
       color: #0f172a;
     }
     .step-tag {
-      font-size: 8.5pt;
+      font-size: 8pt;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-weight: 600;
-      color: #2563eb;
-      background: #dbeafe;
-      padding: 2px 6px;
+      font-weight: 700;
+      color: #0369a1;
+      background: #e0f2fe;
+      border: 1px solid #bae6fd;
+      padding: 2px 7px;
       border-radius: 4px;
     }
     .step-content {
-      padding: 10px 14px;
-      font-size: 10pt;
-    }
-    .action-row {
-      margin-bottom: 6px;
-      color: #475569;
+      padding: 9px 12px;
       font-size: 9.5pt;
     }
+    .action-row {
+      margin-bottom: 5px;
+      color: #475569;
+      font-size: 9pt;
+    }
     .action-row strong {
-      color: #334155;
+      color: #0f172a;
     }
     .code-box {
-      background: #0f172a;
+      background: #090d16;
       color: #38bdf8;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 9pt;
+      font-size: 8.5pt;
       padding: 5px 10px;
-      border-radius: 5px;
-      margin: 6px 0 8px 0;
-      display: inline-block;
-      width: 100%;
+      border-radius: 4px;
+      margin: 5px 0 7px 0;
+      display: block;
+      border: 1px solid #1e293b;
     }
     .say-box {
       background: #f8fafc;
       border-left: 3px solid #0284c7;
-      padding: 8px 12px;
-      border-radius: 0 6px 6px 0;
+      padding: 7px 11px;
+      border-radius: 0 5px 5px 0;
       color: #1e293b;
-      font-style: normal;
-      margin-top: 4px;
+      margin-top: 5px;
     }
     .say-box strong {
       color: #0369a1;
     }
     .say-label {
-      font-size: 8pt;
-      font-weight: 700;
+      font-size: 7.5pt;
+      font-weight: 800;
       text-transform: uppercase;
       color: #0284c7;
       letter-spacing: 0.5px;
       margin-bottom: 3px;
     }
+    .fix-badge {
+      display: inline-block;
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+      font-weight: 700;
+      font-size: 8pt;
+      padding: 1px 6px;
+      border-radius: 3px;
+      margin-right: 4px;
+    }
+    .problem-badge {
+      display: inline-block;
+      background: #fef2f2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+      font-weight: 700;
+      font-size: 8pt;
+      padding: 1px 6px;
+      border-radius: 3px;
+      margin-right: 4px;
+    }
     .footer {
       text-align: center;
-      font-size: 8.5pt;
-      color: #94a3b8;
-      margin-top: 15px;
+      font-size: 8pt;
+      color: #64748b;
+      margin-top: 14px;
       border-top: 1px solid #e2e8f0;
-      padding-top: 8px;
+      padding-top: 6px;
     }
   </style>
 </head>
 <body>
 
+  <!-- HEADER -->
   <div class="header">
     <div class="badge">S&AI Open-Source Project // 10 Marks Assessment</div>
     <h1>Video Presentation Recording Script</h1>
+    
+    <!-- PROJECT OVERVIEW -->
+    <div class="project-overview-box">
+      <h2>Project Mission &amp; Scope</h2>
+      This project represents a complete, verified submission for the <strong>Systems &amp; AI (S&amp;AI) Open-Source Course</strong> under instructor Ankush Bisht at Newton School of Technology (NST ADYPU). The core objective is hardening, refactoring, and verifying 10 critical modules within the upstream repository <code>S-AI-Projects/C-Plus-Plus</code>. Every task was addressed by isolating the bug/gap on a clean branch, implementing production-grade C++17 contracts or algorithmic fixes, establishing automated Python check runners, and submitting official GitHub Pull Requests (<strong>PR #42 to #51</strong>) with 100% verified CI test passes.
+    </div>
+
+    <!-- METADATA GRID -->
     <div class="meta-grid">
       <div class="meta-item">
-        <strong>Student Name</strong>
+        <strong>Candidate Name</strong>
         <span>Honey Kumar</span>
       </div>
       <div class="meta-item">
@@ -163,7 +214,7 @@
       </div>
       <div class="meta-item">
         <strong>Institution</strong>
-        <span>NST ADYPU</span>
+        <span>NST ADYPU (CSE AI &amp; Systems)</span>
       </div>
       <div class="meta-item">
         <strong>GitHub Account</strong>
@@ -172,270 +223,271 @@
     </div>
   </div>
 
-  <!-- Step 1 -->
+  <!-- STEP 1: INTRODUCTION -->
   <div class="step-card">
     <div class="step-header">
       <div class="step-title">Step 1: Introduction (Face on Camera)</div>
       <div class="step-tag">Mandatory Webcam Rule</div>
     </div>
     <div class="step-content">
-      <div class="action-row"><strong>Show on screen:</strong> Your webcam with your face clearly visible at the start.</div>
+      <div class="action-row"><strong>Visual:</strong> Webcam with your face clearly visible and centered. Speak with confidence and clear technical focus.</div>
       <div class="say-box">
-        <div class="say-label">What to say:</div>
-        "Hello faculty and everyone. My name is <strong>Honey Kumar</strong>, URN <strong>e26b07f0717</strong>, from <strong>Newton School of Technology, ADYPU</strong>. This is my video submission for the S&AI Open-Source Project. I have completed all 10 tasks on the <code>S-AI-Projects/C-Plus-Plus</code> repository and submitted Pull Requests <strong>#42 through #51</strong>."
+        <div class="say-label">Spoken Script:</div>
+        "Hello everyone. My name is <strong>Honey Kumar</strong>, URN <strong>e26b07f0717</strong>, studying Computer Science with AI &amp; Systems at <strong>Newton School of Technology, ADYPU</strong>. This is my complete video presentation for the S&amp;AI Open-Source Project assessment. Over this project, I identified architectural and contract gaps across 10 core algorithm modules in the <code>S-AI-Projects/C-Plus-Plus</code> repository, solved each issue with clean C++17 contracts, and submitted Pull Requests <strong>#42 through #51</strong>. Let's walk through the Git architecture and all 10 solutions step-by-step."
       </div>
     </div>
   </div>
 
-  <!-- Step 2 -->
+  <!-- STEP 2: GIT METHODOLOGY -->
   <div class="step-card">
     <div class="step-header">
-      <div class="step-title">Step 2: Git Setup & Workflow</div>
-      <div class="step-tag">Git Methodology</div>
+      <div class="step-title">Step 2: Architecture &amp; Standard Git Workflow</div>
+      <div class="step-tag">Git Methodology &amp; Discipline</div>
     </div>
     <div class="step-content">
-      <div class="action-row"><strong>Show on screen:</strong> Terminal showing remotes and branch structure.</div>
-      <div class="code-box">git remote -v</div>
+      <div class="action-row"><strong>Visual:</strong> Open terminal, execute <code>git remote -v</code> and <code>git status</code> to show repository structure.</div>
+      <div class="code-box">git remote -v
+git fetch upstream
+git checkout -b student/e26b07f0717/R22-T00X upstream/main</div>
       <div class="say-box">
-        <div class="say-label">What to say:</div>
-        "Before looking at the code, here is the standard Git workflow I followed for every task:
-        <br>1. Forked the repository to my GitHub account <code>honeysayswork-oss</code>.
-        <br>2. Cloned it locally and linked upstream: <code>git remote add upstream https://github.com/S-AI-Projects/C-Plus-Plus.git</code>.
-        <br>3. For each task, I pulled upstream main and created an isolated branch: <code>git checkout -b student/e26b07f0717/R22-T00X</code>.
-        <br>4. After writing tests, I committed: <code>git add .</code> and <code>git commit -m 'feat: ...'</code>.
-        <br>5. Pushed the branch: <code>git push origin student/e26b07f0717/R22-T00X</code>.
-        <br>6. Opened the Pull Request on GitHub and linked the issue. Now, let's walk through all 10 tasks in order."
+        <div class="say-label">Spoken Script:</div>
+        "To guarantee zero merge conflicts and pristine commit histories, I enforced a strict 6-step Git discipline for every single task:
+        <br><strong>1. Fork &amp; Clone:</strong> Forked upstream to <code>honeysayswork-oss</code> and linked upstream remote.
+        <br><strong>2. Branch Isolation:</strong> Created feature branches matching the exact naming standard: <code>student/e26b07f0717/R22-T00X</code>.
+        <br><strong>3. Implementation:</strong> Coded the solution, added Doxygen contracts, and built automated test assertions.
+        <br><strong>4. Verification:</strong> Executed local automated test runner: <code>python3 work/R22-T00X/check.py</code>.
+        <br><strong>5. Commit &amp; Push:</strong> Committed cleanly with semantic messages and pushed to my origin remote.
+        <br><strong>6. PR Submission:</strong> Opened the Pull Request against <code>S-AI-Projects:main</code> linking the exact tracking issue. Here is the breakdown of each solved task."
       </div>
     </div>
   </div>
 
-  <!-- Step 3 -->
+  <!-- STEP 3: TASK 1 -->
   <div class="step-card">
     <div class="step-header">
-      <div class="step-title">Step 3: Task 1 (R22-T001 — Circular Queue Enqueue)</div>
+      <div class="step-title">Step 3: Task 1 (R22-T001 — Circular Queue Enqueue Contract)</div>
       <div class="step-tag">PR #42 · Issue #1</div>
     </div>
     <div class="step-content">
-      <div class="action-row"><strong>Show on screen:</strong> GitHub PR #42 &amp; Terminal.</div>
+      <div class="action-row"><strong>Target:</strong> <code>Enque()</code> in <code>operations_on_datastructures/circular_queue_using_array.cpp</code></div>
       <div class="code-box">python3 work/R22-T001/check.py</div>
       <div class="say-box">
-        <div class="say-label">What to say:</div>
-        "<strong>Task ID: R22-T001</strong>. Branch: <code>student/e26b07f0717/R22-T001</code>. Target: <code>Enque()</code> in circular queue. Submitted in <strong>PR #42</strong>, linked to Issue #1.
-        <br>• <strong>What was wrong:</strong> Lacked formal contract preconditions and regression tests for buffer wrap-around and capacity overflow.
-        <br>• <strong>Why it mattered:</strong> Without wrap-around checks, circular buffers can silently overwrite unread data or corrupt pointers.
-        <br>• <strong>Verification:</strong> Running the check runner confirms all 6 assertions pass with zero warnings."
+        <div class="say-label">Spoken Script:</div>
+        "<strong>Task 1: R22-T001</strong> on branch <code>student/e26b07f0717/R22-T001</code>, submitted in <strong>PR #42</strong>.
+        <br>• <span class="problem-badge">The Problem</span> <code>Enque()</code> lacked formal contracts and regression tests for buffer wrap-around, silent element overwrite, and full-capacity boundary overflow.
+        <br>• <span class="fix-badge">What I Did to Solve It</span> Documented formal Doxygen preconditions and postconditions, and implemented 6 comprehensive regression tests asserting strict FIFO ordering (A, B, C, D) across continuous dequeue-enqueue wrap-around cycles and capacity limits.
+        <br>• <strong>Impact &amp; Verification:</strong> Running <code>check.py</code> passes all 6 contract assertions with zero warnings."
       </div>
     </div>
   </div>
 
-  <!-- Step 4 -->
+  <!-- STEP 4: TASK 2 -->
   <div class="step-card">
     <div class="step-header">
-      <div class="step-title">Step 4: Task 2 (R22-T002 — Primality Boundaries)</div>
+      <div class="step-title">Step 4: Task 2 (R22-T002 — Primality Boundary Value Analysis)</div>
       <div class="step-tag">PR #43 · Issue #5</div>
     </div>
     <div class="step-content">
-      <div class="action-row"><strong>Show on screen:</strong> GitHub PR #43 &amp; Terminal.</div>
+      <div class="action-row"><strong>Target:</strong> <code>math::is_prime()</code> in <code>math/check_prime.cpp</code></div>
       <div class="code-box">python3 work/R22-T002/check.py</div>
       <div class="say-box">
-        <div class="say-label">What to say:</div>
-        "<strong>Task ID: R22-T002</strong>. Branch: <code>student/e26b07f0717/R22-T002</code>. Target: <code>math::is_prime()</code>. Submitted in <strong>PR #43</strong>, linked to Issue #5.
-        <br>• <strong>What was wrong:</strong> Edge inputs like non-positives, 0, 1, 2, and 9 were not formally documented, and lacked an upper-bound sieve interface.
-        <br>• <strong>Why it mattered:</strong> Primality logic is essential in cryptography. Ambiguous boundary handling causes downstream logic failures.
-        <br>• <strong>Verification:</strong> Added 25 assertions testing edge boundaries and upper-bound sieve on [2, 12). 100% tests pass."
+        <div class="say-label">Spoken Script:</div>
+        "<strong>Task 2: R22-T002</strong> on branch <code>student/e26b07f0717/R22-T002</code>, submitted in <strong>PR #43</strong>.
+        <br>• <span class="problem-badge">The Problem</span> Edge inputs like negative numbers, 0, 1, 2, 9, and 11 had no contractual boundaries defined, risking silent failure in cryptographic callers.
+        <br>• <span class="fix-badge">What I Did to Solve It</span> Formulated a structured boundary contract table and added 25 exhaustive boundary test assertions covering negative integers, 0, 1, prime bases, and verified an exclusive upper-bound prime sieve over [2, 12).
+        <br>• <strong>Impact &amp; Verification:</strong> Prevents domain logic errors in downstream number-theoretic callers; all 25 test assertions pass."
       </div>
     </div>
   </div>
 
-  <!-- Step 5 -->
+  <!-- STEP 5: TASK 3 -->
   <div class="step-card">
     <div class="step-header">
-      <div class="step-title">Step 5: Task 3 (R22-T003 — QuickSortRP &amp; ShowArray)</div>
+      <div class="step-title">Step 5: Task 3 (R22-T003 — QuickSortRP Oracle &amp; showArray Non-Mutation)</div>
       <div class="step-tag">PR #44 · Issue #6</div>
     </div>
     <div class="step-content">
-      <div class="action-row"><strong>Show on screen:</strong> GitHub PR #44 &amp; Terminal.</div>
+      <div class="action-row"><strong>Target:</strong> <code>showArray()</code> &amp; <code>quickSortRP()</code> in <code>sorting/random_pivot_quick_sort.cpp</code></div>
       <div class="code-box">python3 work/R22-T003/check.py</div>
       <div class="say-box">
-        <div class="say-label">What to say:</div>
-        "<strong>Task ID: R22-T003</strong>. Branch: <code>student/e26b07f0717/R22-T003</code>. Target: <code>showArray()</code> and <code>quickSortRP()</code>. Submitted in <strong>PR #44</strong>, linked to Issue #6.
-        <br>• <strong>What was wrong:</strong> Quicksort was never cross-checked against a standard reference sort (<code>std::sort</code>), and <code>showArray()</code> lacked stream capture tests.
-        <br>• <strong>Why it mattered:</strong> Randomized pivot choices can hide partitioning bugs on duplicates or sorted arrays.
-        <br>• <strong>Verification:</strong> Added dual-reference testing against <code>std::sort</code> and stringstream verification. All 22 tests pass."
+        <div class="say-label">Spoken Script:</div>
+        "<strong>Task 3: R22-T003</strong> on branch <code>student/e26b07f0717/R22-T003</code>, submitted in <strong>PR #44</strong>.
+        <br>• <span class="problem-badge">The Problem</span> <code>showArray()</code> had no guarantee of read-only buffer purity, and <code>quickSortRP()</code> lacked multi-element duplicate preservation verification.
+        <br>• <span class="fix-badge">What I Did to Solve It</span> Implemented an independent reference sorting oracle, verified duplicate preservation on multi-element arrays ([2,2,1] &rarr; [1,2,2]), and proved <code>showArray()</code> non-mutation via standard stringstream capture.
+        <br>• <strong>Impact &amp; Verification:</strong> Guarantees sorting multiplicity and zero side-effects; all 30 assertions pass cleanly."
       </div>
     </div>
   </div>
 
-  <!-- Step 6 -->
+  <!-- STEP 6: TASK 4 -->
   <div class="step-card">
     <div class="step-header">
-      <div class="step-title">Step 6: Task 4 (R22-T004 — Binary Search Bounds)</div>
+      <div class="step-title">Step 6: Task 4 (R22-T004 — Digit Counter Logarithmic Invariant)</div>
       <div class="step-tag">PR #45 · Issue #7</div>
     </div>
     <div class="step-content">
-      <div class="action-row"><strong>Show on screen:</strong> GitHub PR #45 &amp; Terminal.</div>
+      <div class="action-row"><strong>Target:</strong> <code>finding_number_of_digits_in_a_number_using_log()</code> in <code>math/finding_number_of_digits_in_a_number.cpp</code></div>
       <div class="code-box">python3 work/R22-T004/check.py</div>
       <div class="say-box">
-        <div class="say-label">What to say:</div>
-        "<strong>Task ID: R22-T004</strong>. Branch: <code>student/e26b07f0717/R22-T004</code>. Target: <code>binary_search()</code>. Submitted in <strong>PR #45</strong>, linked to Issue #7.
-        <br>• <strong>What was wrong:</strong> Lacked regression tests for targets outside range boundaries, single elements, duplicates, and had no mutation testing.
-        <br>• <strong>Why it mattered:</strong> Midpoint arithmetic errors or off-by-one pointer bounds cause infinite loops and memory faults.
-        <br>• <strong>Verification:</strong> 16 targeted contract tests added, and confirmed mutation resistance. All tests pass."
+        <div class="say-label">Spoken Script:</div>
+        "<strong>Task 4: R22-T004</strong> on branch <code>student/e26b07f0717/R22-T004</code>, submitted in <strong>PR #45</strong>.
+        <br>• <span class="problem-badge">The Problem</span> Floating-point logarithmic digit evaluations lacked mathematical invariant testing around power-of-10 boundaries, risking off-by-one errors from precision inaccuracies.
+        <br>• <span class="fix-badge">What I Did to Solve It</span> Built property-based invariant test harness over 120 randomized inputs using deterministic <code>mt19937_64</code>, proving sign symmetry and string-length agreement. Engineered an automated mutant test that fails if the invariant is altered.
+        <br>• <strong>Impact &amp; Verification:</strong> Validates floating-point precision resilience; all 132 property and mutant checks pass."
       </div>
     </div>
   </div>
 
-  <!-- Step 7 -->
+  <!-- STEP 7: TASK 5 -->
   <div class="step-card">
     <div class="step-header">
-      <div class="step-title">Step 7: Task 5 (R22-T005 — Linked List Reverse)</div>
+      <div class="step-title">Step 7: Task 5 (R22-T005 — Deterministic Seam in Monte Carlo Sampling)</div>
       <div class="step-tag">PR #46 · Issue #8</div>
     </div>
     <div class="step-content">
-      <div class="action-row"><strong>Show on screen:</strong> GitHub PR #46 &amp; Terminal.</div>
+      <div class="action-row"><strong>Target:</strong> <code>math::monte_carlo::generate_samples()</code> in <code>math/integral_approximation2.cpp</code></div>
       <div class="code-box">python3 work/R22-T005/check.py</div>
       <div class="say-box">
-        <div class="say-label">What to say:</div>
-        "<strong>Task ID: R22-T005</strong>. Branch: <code>student/e26b07f0717/R22-T005</code>. Target: <code>reverseList()</code>. Submitted in <strong>PR #46</strong>, linked to Issue #8.
-        <br>• <strong>What was wrong:</strong> No invariant guarantees that list size is preserved, that no nodes leak, and that double reversal restores original order.
-        <br>• <strong>Why it mattered:</strong> Incorrect pointer reversal causes memory leaks, circular loops, and dangling pointer crashes.
-        <br>• <strong>Verification:</strong> Verified double-reversal invariant f(f(x)) = x, null pointer tests, and sequence checks. 18 tests pass."
+        <div class="say-label">Spoken Script:</div>
+        "<strong>Task 5: R22-T005</strong> on branch <code>student/e26b07f0717/R22-T005</code>, submitted in <strong>PR #46</strong>.
+        <br>• <span class="problem-badge">The Problem</span> Monte Carlo sample generation was tightly coupled to <code>time(nullptr)</code>, making automated testing non-deterministic and causing flaky CI builds.
+        <br>• <span class="fix-badge">What I Did to Solve It</span> Refactored the signature to introduce an optional deterministic seed parameter (preserving default backward compatibility), allowing exact mathematical sample reproduction across test runs.
+        <br>• <strong>Impact &amp; Verification:</strong> Eliminates flaky tests in CI pipelines and proves numerical repeatability; all 7 test suites pass."
       </div>
     </div>
   </div>
 
-  <!-- Step 8 -->
+  <!-- STEP 8: TASK 6 -->
   <div class="step-card">
     <div class="step-header">
-      <div class="step-title">Step 8: Task 6 (R22-T006 — Vigenère Cipher)</div>
+      <div class="step-title">Step 8: Task 6 (R22-T006 — Type-Safe Character Offset in Vigenère Cipher)</div>
       <div class="step-tag">PR #47 · Issue #9</div>
     </div>
     <div class="step-content">
-      <div class="action-row"><strong>Show on screen:</strong> GitHub PR #47 &amp; Terminal.</div>
+      <div class="action-row"><strong>Target:</strong> <code>ciphers::vigenere::get_char()</code> in <code>ciphers/vigenere_cipher.cpp</code></div>
       <div class="code-box">python3 work/R22-T006/check.py</div>
       <div class="say-box">
-        <div class="say-label">What to say:</div>
-        "<strong>Task ID: R22-T006</strong>. Branch: <code>student/e26b07f0717/R22-T006</code>. Target: <code>VigenereCipher</code>. Submitted in <strong>PR #47</strong>, linked to Issue #9.
-        <br>• <strong>What was wrong:</strong> Used raw integer magic numbers and lacked round-trip encryption/decryption reversibility tests.
-        <br>• <strong>Why it mattered:</strong> Magic numbers cause integer overflow and undefined character encoding across platforms.
-        <br>• <strong>Verification:</strong> Refactored with type-safe base offsets and tested reversible round-trip encryption. 15 tests pass with zero warnings."
+        <div class="say-label">Spoken Script:</div>
+        "<strong>Task 6: R22-T006</strong> on branch <code>student/e26b07f0717/R22-T006</code>, submitted in <strong>PR #47</strong>.
+        <br>• <span class="problem-badge">The Problem</span> Character offset logic used hardcoded integer literal <code>65</code> and an unchecked C-style cast <code>char(x + 65)</code>, violating modern C++ type-safety.
+        <br>• <span class="fix-badge">What I Did to Solve It</span> Refactored to modern C++17 type-safe <code>constexpr char kAlphabetBase = 'A'</code> with <code>static_cast&lt;char&gt;</code>, and added round-trip encryption/decryption tests for 'A', 'B', 'Z'.
+        <br>• <strong>Impact &amp; Verification:</strong> Eliminates sign-extension warnings and guarantees reversible cipher text; all 6 test cases pass."
       </div>
     </div>
   </div>
 
-  <!-- Step 9 -->
+  <!-- STEP 9: TASK 7 -->
   <div class="step-card">
     <div class="step-header">
-      <div class="step-title">Step 9: Task 7 (R22-T007 — Selection Sort Step Invariants)</div>
+      <div class="step-title">Step 9: Task 7 (R22-T007 — Runnable DP Trace for Longest Palindromic Subsequence)</div>
       <div class="step-tag">PR #48 · Issue #10</div>
     </div>
     <div class="step-content">
-      <div class="action-row"><strong>Show on screen:</strong> GitHub PR #48 &amp; Terminal.</div>
+      <div class="action-row"><strong>Target:</strong> <code>dynamic_programming::lps()</code> in <code>dynamic_programming/longest_palindromic_subsequence.cpp</code></div>
       <div class="code-box">python3 work/R22-T007/check.py</div>
       <div class="say-box">
-        <div class="say-label">What to say:</div>
-        "<strong>Task ID: R22-T007</strong>. Branch: <code>student/e26b07f0717/R22-T007</code>. Target: <code>selectionSort()`</code>. Submitted in <strong>PR #48</strong>, linked to Issue #10.
-        <br>• <strong>What was wrong:</strong> Only tested the final sorted output, not the intermediate loop invariant after each outer pass.
-        <br>• <strong>Why it mattered:</strong> To prove sorting correctness, we must guarantee that after step k, the prefix is sorted and smaller than remaining elements.
-        <br>• <strong>Verification:</strong> Added step-by-step invariant assertions after every iteration. All 20 assertions pass."
+        <div class="say-label">Spoken Script:</div>
+        "<strong>Task 7: R22-T007</strong> on branch <code>student/e26b07f0717/R22-T007</code>, submitted in <strong>PR #48</strong>.
+        <br>• <span class="problem-badge">The Problem</span> The 2D dynamic programming matrix transitions and backtracking reconstruction were undocumented black boxes.
+        <br>• <span class="fix-badge">What I Did to Solve It</span> Authored a 3-stage worked example tracing input 'abbcbaa' step-by-step through subproblem <code>res[3][3]=2</code>, full matrix completion <code>res[7][7]=5</code>, and backtracking cells to 'abcba'. Added executable test coverage for all intermediate steps.
+        <br>• <strong>Impact &amp; Verification:</strong> Makes complex DP algorithms transparent and regression-proof; all 8 test assertions pass."
       </div>
     </div>
   </div>
 
-  <!-- Step 10 -->
+  <!-- STEP 10: TASK 8 -->
   <div class="step-card">
     <div class="step-header">
-      <div class="step-title">Step 10: Task 8 (R22-T008 — Circular Queue Print)</div>
+      <div class="step-title">Step 10: Task 8 (R22-T008 — MinHeap Failure Path &amp; State Recovery)</div>
       <div class="step-tag">PR #49 · Issue #11</div>
     </div>
     <div class="step-content">
-      <div class="action-row"><strong>Show on screen:</strong> GitHub PR #49 &amp; Terminal.</div>
+      <div class="action-row"><strong>Target:</strong> <code>MinHeap::extractMin()</code> in <code>data_structures/binaryheap.cpp</code></div>
       <div class="code-box">python3 work/R22-T008/check.py</div>
       <div class="say-box">
-        <div class="say-label">What to say:</div>
-        "<strong>Task ID: R22-T008</strong>. Branch: <code>student/e26b07f0717/R22-T008</code>. Target: <code>Print()</code>. Submitted in <strong>PR #49</strong>, linked to Issue #11.
-        <br>• <strong>What was wrong:</strong> Hardcoded <code>std::cout</code> printing with unverified space delimiters and no wrap-around string checks.
-        <br>• <strong>Why it mattered:</strong> Cannot be tested in automated pipelines without stream capture, causing formatting bugs.
-        <br>• <strong>Verification:</strong> Refactored to accept <code>std::ostream</code> and verified formatting under empty and wrapped states. 12 tests pass."
+        <div class="say-label">Spoken Script:</div>
+        "<strong>Task 8: R22-T008</strong> on branch <code>student/e26b07f0717/R22-T008</code>, submitted in <strong>PR #49</strong>.
+        <br>• <span class="problem-badge">The Problem</span> <code>extractMin()</code> returned <code>INT_MAX</code> when invoked on an empty heap, but this failure path was completely untested, risking silent data corruption or crashes if callers attempted subsequent operations.
+        <br>• <span class="fix-badge">What I Did to Solve It</span> Formalized the sentinel contract at source line 84, implemented boundary tests for empty heap extractions, and proved that subsequent valid insertions successfully recover and heapify without corruption.
+        <br>• <strong>Impact &amp; Verification:</strong> Proves heap resilience across underflow and recovery; all 11 test cases pass."
       </div>
     </div>
   </div>
 
-  <!-- Step 11 -->
+  <!-- STEP 11: TASK 9 -->
   <div class="step-card">
     <div class="step-header">
-      <div class="step-title">Step 11: Task 9 (R22-T009 — Bresenham Circle Symmetry)</div>
+      <div class="step-title">Step 11: Task 9 (R22-T009 — Empirical Complexity Benchmark for Longest Common String)</div>
       <div class="step-tag">PR #50 · Issue #12</div>
     </div>
     <div class="step-content">
-      <div class="action-row"><strong>Show on screen:</strong> GitHub PR #50 &amp; Terminal.</div>
+      <div class="action-row"><strong>Target:</strong> <code>longest_common_string_length()</code> in <code>dynamic_programming/longest_common_string.cpp</code></div>
       <div class="code-box">python3 work/R22-T009/check.py</div>
       <div class="say-box">
-        <div class="say-label">What to say:</div>
-        "<strong>Task ID: R22-T009</strong>. Branch: <code>student/e26b07f0717/R22-T009</code>. Target: <code>drawCircle()</code>. Submitted in <strong>PR #50</strong>, linked to Issue #12.
-        <br>• <strong>What was wrong:</strong> Lacked testing for 8-way octant symmetry, center offsets, and radius 0 edge case.
-        <br>• <strong>Why it mattered:</strong> Missing 8-way symmetry results in distorted circle rasterization and missing pixels in graphics engines.
-        <br>• <strong>Verification:</strong> Tested 8-way reflection, radius 0 single-point output, and Euclidean distance tolerance. 30 tests pass."
+        <div class="say-label">Spoken Script:</div>
+        "<strong>Task 9: R22-T009</strong> on branch <code>student/e26b07f0717/R22-T009</code>, submitted in <strong>PR #50</strong>.
+        <br>• <span class="problem-badge">The Problem</span> The algorithm claimed O(N*M) complexity in comments without formal input definitions or empirical verification isolating algorithmic runtime from system I/O.
+        <br>• <span class="fix-badge">What I Did to Solve It</span> Formulated rigorous Doxygen complexity specifications and built an isolated micro-benchmark measuring execution across 3 input dimensions (50x50, 150x150, 300x300) over 5 iterations, empirically validating quadratic scaling from 10.6µs to 273µs.
+        <br>• <strong>Impact &amp; Verification:</strong> Validates theoretical algorithmic scaling against real hardware; all 42 benchmark checks pass."
       </div>
     </div>
   </div>
 
-  <!-- Step 12 -->
+  <!-- STEP 12: TASK 10 -->
   <div class="step-card">
     <div class="step-header">
-      <div class="step-title">Step 12: Task 10 (R22-T010 — Strassen Matrix Complexity)</div>
+      <div class="step-title">Step 12: Task 10 (R22-T010 — Mutation-Resistant Pointer Verification in printLinkedList)</div>
       <div class="step-tag">PR #51 · Issue #13</div>
     </div>
     <div class="step-content">
-      <div class="action-row"><strong>Show on screen:</strong> GitHub PR #51 &amp; Terminal.</div>
+      <div class="action-row"><strong>Target:</strong> <code>printLinkedList()</code> in <code>search/sublist_search.cpp</code></div>
       <div class="code-box">python3 work/R22-T010/check.py</div>
       <div class="say-box">
-        <div class="say-label">What to say:</div>
-        "<strong>Task ID: R22-T010</strong>. Branch: <code>student/e26b07f0717/R22-T010</code>. Target: <code>strassen()</code>. Submitted in <strong>PR #51</strong>, linked to Issue #13.
-        <br>• <strong>What was wrong:</strong> Had no empirical complexity benchmark verifying the O(N^2.81) bound and lacked arithmetic baseline comparison against standard matrix multiplication.
-        <br>• <strong>Why it mattered:</strong> Numerical recursion errors corrupt submatrices, and recursive overhead can defeat theoretical speedups.
-        <br>• <strong>Verification:</strong> Verified arithmetic accuracy against O(N^3) baseline and confirmed scaling trends. 16 tests pass."
+        <div class="say-label">Spoken Script:</div>
+        "<strong>Task 10: R22-T010</strong> on branch <code>student/e26b07f0717/R22-T010</code>, submitted in <strong>PR #51</strong>.
+        <br>• <span class="problem-badge">The Problem</span> Tests only checked output strings and could not catch loop termination mutations (such as stopping one node early), leaving pointer topology unverified.
+        <br>• <span class="fix-badge">What I Did to Solve It</span> Documented read-only non-mutation contracts, constructed multi-node topology fixtures testing pointer link integrity independently of node payload values, and proved that deliberate loop termination mutants are caught.
+        <br>• <strong>Impact &amp; Verification:</strong> Prevents traversal truncation and dangling pointer leaks; all 14 test cases pass."
       </div>
     </div>
   </div>
 
-  <!-- Step 13 -->
+  <!-- STEP 13: INCOGNITO VERIFICATION -->
   <div class="step-card">
     <div class="step-header">
       <div class="step-title">Step 13: Incognito Mode Verification</div>
-      <div class="step-tag">Course Requirement</div>
+      <div class="step-tag">Course Rubric Compliance</div>
     </div>
     <div class="step-content">
-      <div class="action-row"><strong>Show on screen:</strong> Open a new Incognito / Private Window in your browser. Open any PR URL.</div>
+      <div class="action-row"><strong>Visual:</strong> Open a clean Incognito/Private browser window without logging into GitHub. Open PR #42 and PR #51.</div>
       <div class="say-box">
-        <div class="say-label">What to say:</div>
-        "As required by Instructor Ankush Bisht's guidelines, I am now verifying the links in an incognito window without signing in. As you can see, the Pull Request opens publicly, shows my author account <code>honeysayswork-oss</code>, and confirms the branch and commits are live and accessible."
+        <div class="say-label">Spoken Script:</div>
+        "In accordance with Instructor Ankush Bisht's grading rubric, I will now open a fresh Incognito window without signing in. Navigating to <code>github.com/S-AI-Projects/C-Plus-Plus/pull/42</code> proves that all Pull Requests are fully public, cleanly attributed to <code>honeysayswork-oss</code>, and all commit diffs and automated checks are openly accessible."
       </div>
     </div>
   </div>
 
-  <!-- Step 14 -->
+  <!-- STEP 14: PORTFOLIO & CONCLUSION -->
   <div class="step-card">
     <div class="step-header">
-      <div class="step-title">Step 14: Portfolio Walkthrough &amp; Conclusion</div>
-      <div class="step-tag">10 Marks Rubric Complete</div>
+      <div class="step-title">Step 14: Developer Portfolio &amp; Project Ecosystem</div>
+      <div class="step-tag">Complete Submission</div>
     </div>
     <div class="step-content">
-      <div class="action-row"><strong>Show on screen:</strong> Your live portfolio at <code>http://localhost:5173</code>. Scroll through Hero, S&amp;AI Contributions, and click 'View Resume'.</div>
+      <div class="action-row"><strong>Visual:</strong> Open live portfolio at <code>http://localhost:5173</code>. Scroll past the 3D Honeycomb hero into Featured Builds and S&amp;AI PR breakdown cards.</div>
       <div class="say-box">
-        <div class="say-label">What to say:</div>
-        "Finally, here is my developer portfolio containing all 6 rubric sections:
-        <br>• My verified profile: Honey Kumar, URN <code>e26b07f0717</code>, NST ADYPU.
-        <br>• Technical skills categorized cleanly.
-        <br>• Direct cards for all 10 S&amp;AI Pull Requests with problem and impact breakdowns.
-        <br>• Genie 3D Project showcase and a downloadable, printable resume.
-        <br>All 10 tasks are submitted and 100% verified. Thank you very much."
+        <div class="say-label">Spoken Script:</div>
+        "To present all course work transparently, I built a production portfolio featuring:
+        <br>• <strong>S&amp;AI Contributions:</strong> Interactive cards for all 10 PRs with check runners and direct links.
+        <br>• <strong>Featured Engineering Builds:</strong> <strong>Kilari</strong> (Autonomous Next.js AI platform), <strong>Pulsar AI</strong> (Distributed multi-agent swarm), and <strong>Tripmate</strong> (Full-stack AI itinerary platform).
+        <br>• <strong>Verification Telemetry:</strong> Live terminal with CLI checks, system rules, and an exportable resume.
+        <br>All 10 S&amp;AI tasks are submitted, verified, and ready for full evaluation. Thank you."
       </div>
     </div>
   </div>
 
   <div class="footer">
-    S&AI Project Submission · Honey Kumar (URN: e26b07f0717) · NST ADYPU
+    Honey Kumar · URN: e26b07f0717 · NST ADYPU (CSE AI &amp; Systems) · GitHub: @honeysayswork-oss
   </div>
 
 </body>
