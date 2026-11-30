@@ -191,25 +191,43 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
             {/* Featured Projects Highlight */}
             <div>
               <h2 className="text-xs font-mono uppercase tracking-widest text-blue-400 print:text-blue-800 font-bold mb-3">
-                SELECTED PROJECTS
+                FEATURED PRODUCTION PROJECTS
               </h2>
               <div className="space-y-3 text-xs">
+                <div>
+                  <div className="flex justify-between font-semibold text-white print:text-black">
+                    <span>Kilari — Peer-to-Peer EV Smart Charging Network</span>
+                    <span className="font-mono text-zinc-400 print:text-zinc-600">Next.js, Supabase, Tailwind, IoT</span>
+                  </div>
+                  <p className="text-zinc-400 print:text-zinc-700 mt-0.5">
+                    Decentralized EV charger sharing platform featuring dual driver/host workspaces, ₹14/kWh smart billing, gate pass QR generation, and Bayesian host ratings.
+                  </p>
+                </div>
+                <div>
+                  <div className="flex justify-between font-semibold text-white print:text-black">
+                    <span>Pulsar AI — Space-Themed Chat Bot</span>
+                    <span className="font-mono text-zinc-400 print:text-zinc-600">Next.js 16, Groq SDK, Canvas WebGL</span>
+                  </div>
+                  <p className="text-zinc-400 print:text-zinc-700 mt-0.5">
+                    Grok-inspired real-time AI interface featuring streaming LLM completion, 3 distinct AI personalities, cosmic prompt suggestions, and dynamic starfield physics.
+                  </p>
+                </div>
+                <div>
+                  <div className="flex justify-between font-semibold text-white print:text-black">
+                    <span>Tripmate — AI Smart Travel Companion</span>
+                    <span className="font-mono text-zinc-400 print:text-zinc-600">React, TypeScript, Mobile Web</span>
+                  </div>
+                  <p className="text-zinc-400 print:text-zinc-700 mt-0.5">
+                    Multi-day algorithmic itinerary builder combining curated local exploration, interactive vertical VIBES reels, and real-time emergency Guardian check-in protocol.
+                  </p>
+                </div>
                 <div>
                   <div className="flex justify-between font-semibold text-white print:text-black">
                     <span>S&AI Open-Source Verification Suite</span>
                     <span className="font-mono text-zinc-400 print:text-zinc-600">C++17, Python 3, CMake</span>
                   </div>
                   <p className="text-zinc-400 print:text-zinc-700 mt-0.5">
-                    Automated testing framework enforcing invariant contracts, edge boundary analyses, and mutation verification across algorithmic packages.
-                  </p>
-                </div>
-                <div>
-                  <div className="flex justify-between font-semibold text-white print:text-black">
-                    <span>CyberVault - Polyalphabetic Cryptographic Engine</span>
-                    <span className="font-mono text-zinc-400 print:text-zinc-600">C++17, Cryptography</span>
-                  </div>
-                  <p className="text-zinc-400 print:text-zinc-700 mt-0.5">
-                    Robust modular arithmetic cipher implementation with boundary protections and deterministic encryption round invariants.
+                    Automated testing framework enforcing invariant contracts, edge boundary analyses, and mutation verification across 10 algorithmic modules.
                   </p>
                 </div>
               </div>

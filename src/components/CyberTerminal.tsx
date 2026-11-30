@@ -53,6 +53,10 @@ export const CyberTerminal: React.FC = () => {
           <div className="space-y-1 text-xs font-mono">
             <p className="text-cyberCyan font-bold">AVAILABLE COMMANDS:</p>
             <p><span className="text-electric">whoami</span> - Identity, URN & Academic profile</p>
+            <p><span className="text-electric">projects</span> - Kilari, Pulsar AI, Tripmate & S&AI</p>
+            <p><span className="text-electric">kilari</span> - Peer-to-peer EV smart charging ecosystem</p>
+            <p><span className="text-electric">pulsar</span> - Space-themed Groq streaming AI chat bot</p>
+            <p><span className="text-electric">tripmate</span> - AI-powered travel companion & guardian protocol</p>
             <p><span className="text-electric">prs</span> - Inspect all 10 S&AI Pull Requests</p>
             <p><span className="text-electric">fetch &lt;id&gt;</span> - Inspect task details (e.g. fetch R22-T001)</p>
             <p><span className="text-electric">skills</span> - Display technical stack overview</p>
@@ -71,6 +75,64 @@ export const CyberTerminal: React.FC = () => {
             <p className="text-cyberCyan">URN: e26b07f0717</p>
             <p className="text-zinc-300">Institution: NST ADYPU (Newton School of Technology)</p>
             <p className="text-neonGreen">Specialization: Algorithmic Invariants, C++17, Python, Full-Stack</p>
+          </div>
+        ),
+      });
+    } else if (trimmed === 'projects') {
+      newHistory.push({
+        type: 'output',
+        text: (
+          <div className="space-y-1.5 text-xs font-mono">
+            <p className="text-cyberCyan font-bold">PRODUCTION PROJECTS & ARCHITECTURES:</p>
+            <p>⚡ <strong className="text-white">Kilari</strong>: P2P EV Smart Charging Network (Next.js, Supabase, IoT Metering)</p>
+            <p>🌌 <strong className="text-white">Pulsar AI</strong>: Space-Themed Chat Bot (Next.js 16, Groq SDK, Canvas Starfield)</p>
+            <p>🧭 <strong className="text-white">Tripmate</strong>: Smart AI Travel Companion &amp; Guardian Protocol (React, Mobile Web)</p>
+            <p>🛡️ <strong className="text-white">S&amp;AI Suite</strong>: 10/10 Invariant Contracts (C++17, Python 3, CMake)</p>
+            <p className="text-zinc-500 mt-1">Type "kilari", "pulsar", or "tripmate" for individual deep dives.</p>
+          </div>
+        ),
+      });
+    } else if (trimmed === 'kilari') {
+      newHistory.push({
+        type: 'success',
+        text: (
+          <div className="space-y-1 text-xs font-mono bg-black/40 p-2.5 rounded-lg border border-emerald-500/30">
+            <p className="text-emerald-400 font-bold">⚡ KILARI — SMART EV CHARGING NETWORK</p>
+            <p className="text-zinc-300">Peer-to-peer EV charger sharing with dual Driver/Owner workspaces.</p>
+            <p className="text-zinc-400">• Fixed rate ₹14/kWh smart billing model</p>
+            <p className="text-zinc-400">• Dynamic gate pass QR generation &amp; slot discovery</p>
+            <p className="text-zinc-400">• Route-ease scores &amp; Bayesian host rating aggregation</p>
+            <p className="text-cyberCyan font-semibold">Stack: Next.js, Supabase, TypeScript, Tailwind, IoT</p>
+          </div>
+        ),
+      });
+    } else if (trimmed === 'pulsar' || trimmed === 'pulsar ai' || trimmed === 'pulsar-ai') {
+      newHistory.push({
+        type: 'success',
+        text: (
+          <div className="space-y-1 text-xs font-mono bg-black/40 p-2.5 rounded-lg border border-blue-500/30">
+            <p className="text-blue-400 font-bold">🌌 PULSAR AI — SPACE-THEMED GROQ CHAT BOT</p>
+            <p className="text-zinc-300">Grok-inspired real-time AI chat with live canvas starfield particle physics.</p>
+            <p className="text-zinc-400">• Multi-model streaming (GPT-OSS 120B/20B, Qwen 3.8 27B)</p>
+            <p className="text-zinc-400">• 3 AI Personalities: Space Oracle, Grok Outlaw, Quantum Engineer</p>
+            <p className="text-zinc-400">• Sub-50ms token latency via Groq SDK App Router streaming</p>
+            <a href="https://github.com/honeysayswork-oss/pulsar-ai" target="_blank" rel="noopener noreferrer" className="text-cyberCyan underline block mt-1">
+              github.com/honeysayswork-oss/pulsar-ai →
+            </a>
+          </div>
+        ),
+      });
+    } else if (trimmed === 'tripmate') {
+      newHistory.push({
+        type: 'success',
+        text: (
+          <div className="space-y-1 text-xs font-mono bg-black/40 p-2.5 rounded-lg border border-pink-500/30">
+            <p className="text-pink-400 font-bold">🧭 TRIPMATE — AI SMART TRAVEL COMPANION</p>
+            <p className="text-zinc-300">Algorithmic multi-day itinerary engine and traveler safety protocol.</p>
+            <p className="text-zinc-400">• Curated local plan discovery &amp; mood/budget trip builder</p>
+            <p className="text-zinc-400">• Vertical VIBES interactive reels feed</p>
+            <p className="text-zinc-400">• Guardian emergency check-in connection system</p>
+            <p className="text-cyberCyan font-semibold">Stack: React, TypeScript, Location APIs, Framer Motion</p>
           </div>
         ),
       });
@@ -165,7 +227,7 @@ export const CyberTerminal: React.FC = () => {
     setInput('');
   };
 
-  const quickChips = ['help', 'whoami', 'prs', 'fetch R22-T001', 'skills', 'clear'];
+  const quickChips = ['whoami', 'kilari', 'pulsar', 'tripmate', 'prs', 'skills', 'help'];
 
   return (
     <div className="w-full bg-[#0d1017] rounded-2xl border border-white/10 shadow-2xl overflow-hidden font-mono text-xs">

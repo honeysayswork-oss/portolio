@@ -13,11 +13,13 @@ export const KineticTicker: React.FC<KineticTickerProps> = ({
 }) => {
   const items = [
     { label: 'HONEY KUMAR', icon: Terminal, color: 'text-cyberCyan' },
+    { label: 'KILARI EV CHARGING NETWORK', icon: Sparkles, color: 'text-amber-400' },
+    { label: 'PULSAR AI STREAMING ENGINE', icon: Cpu, color: 'text-blue-400' },
+    { label: 'TRIPMATE SMART TRAVEL', icon: Sparkles, color: 'text-pink-400' },
     { label: '10/10 S&AI PULL REQUESTS', icon: GitPullRequest, color: 'text-neonGreen' },
     { label: 'NST ADYPU CSE (AI & SYSTEMS)', icon: Sparkles, color: 'text-electric' },
     { label: 'C++17 ALGORITHMIC INVARIANTS', icon: Cpu, color: 'text-purple-400' },
     { label: '100% PASSING AUTOMATED TESTS', icon: ShieldCheck, color: 'text-emerald-400' },
-    { label: 'PROVABLE DETERMINISM & BIG-O', icon: Terminal, color: 'text-amber-400' },
   ];
 
   return (
