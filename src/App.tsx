@@ -15,7 +15,7 @@ import { HoneyClimaxFooter } from './components/HoneyClimaxFooter';
 import { ResumeModal } from './components/ResumeModal';
 
 export const App: React.FC = () => {
-  const [isBooting, setIsBooting] = useState(true);
+  const [isBooting, setIsBooting] = useState(false);
   const [isResumeOpen, setIsResumeOpen] = useState(false);
 
   return (

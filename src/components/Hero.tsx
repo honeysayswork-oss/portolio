@@ -1,13 +1,20 @@
-import React, { useState } from 'react';
+import React, { useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowDown, Code2, Sparkles, GitPullRequest, CheckCircle2, ChevronRight, Terminal, Award, Cpu, ArrowUpRight, Flame, Droplets } from 'lucide-react';
+import { GitPullRequest, ArrowUpRight } from 'lucide-react';
 import { CyberTerminal } from './CyberTerminal';
-import { LiquidHoneyCanvas } from './LiquidHoneyCanvas';
-import { TopDripBar } from './TopDripBar';
 import { sound } from '../utils/audio';
 
 export const Hero: React.FC = () => {
-  const [activeVisual, setActiveVisual] = useState<'fluid' | 'sculpture'>('fluid');
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+
+  useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.muted = true;
+      videoRef.current.play().catch(() => {
+        // Fallback handled by poster
+      });
+    }
+  }, []);
 
   return (
     <section id="hero" className="relative min-h-screen flex flex-col justify-between pt-20 pb-12 bg-[#000000] text-white overflow-hidden">
@@ -20,118 +27,61 @@ export const Hero: React.FC = () => {
         </div>
       </div>
 
-      {/* Viscous Liquid Stalactite Hanging Drip Bar */}
-      <TopDripBar />
-
       {/* Main Center Stage */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full my-auto py-8 flex flex-col items-center text-center relative z-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full my-auto py-4 flex flex-col items-center text-center relative z-10">
         
-        {/* Central Kinetic Animation Stage */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="relative mb-6 select-none flex flex-col items-center w-full max-w-xl"
-        >
-          {/* Mode Selector Pill */}
-          <div className="flex items-center gap-2 mb-4 p-1 rounded-full bg-[#111111] border border-white/10 text-[11px] font-mono">
-            <button
-              onClick={() => {
-                sound.playClick();
-                setActiveVisual('fluid');
-              }}
-              className={`px-3 py-1 rounded-full flex items-center gap-1.5 transition-all ${
-                activeVisual === 'fluid'
-                  ? 'bg-[#FF4C24] text-black font-bold shadow-md shadow-[#FF4C24]/30'
-                  : 'text-[#888888] hover:text-white'
-              }`}
-            >
-              <Droplets className="w-3.5 h-3.5" />
-              <span>3D LIQUID HONEYCOMB ENGINE</span>
-            </button>
-            <button
-              onClick={() => {
-                sound.playClick();
-                setActiveVisual('sculpture');
-              }}
-              className={`px-3 py-1 rounded-full flex items-center gap-1.5 transition-all ${
-                activeVisual === 'sculpture'
-                  ? 'bg-[#FF4C24] text-black font-bold shadow-md shadow-[#FF4C24]/30'
-                  : 'text-[#888888] hover:text-white'
-              }`}
-            >
-              <Flame className="w-3.5 h-3.5" />
-              <span>CHROME 3D AVATAR</span>
-            </button>
-          </div>
+        {/* Exact WithHoney.com 3D Dripping Honeycomb Sculpture Animation */}
+        <div className="relative w-full max-w-[360px] sm:max-w-[460px] md:max-w-[510px] aspect-[4/5] -mb-16 sm:-mb-24 md:-mb-32 z-0 select-none pointer-events-none flex items-center justify-center animate-fade-in">
+          <video
+            ref={videoRef}
+            autoPlay
+            loop
+            muted
+            playsInline
+            poster="/assets/withhoney-hero-poster.png"
+            className="w-full h-full object-contain filter drop-shadow-[0_20px_50px_rgba(0,0,0,0.95)]"
+            style={{
+              WebkitMaskImage: 'linear-gradient(0deg, rgba(0,0,0,0) 0%, rgba(0, 0, 0, 0.09633) 4%, rgba(0,0,0,1) 17%)',
+              maskImage: 'linear-gradient(0deg, rgba(0,0,0,0) 0%, rgba(0, 0, 0, 0.09633) 4%, rgba(0,0,0,1) 17%)',
+            }}
+          >
+            <source src="/assets/withhoney-hero.mp4" type="video/mp4" />
+            <source src="/assets/withhoney-hero.webm" type="video/webm" />
+            <img 
+              src="/assets/withhoney-hero-poster.png" 
+              alt="Honey 3D Honeycomb Liquid Sculpture" 
+              className="w-full h-full object-contain"
+            />
+          </video>
+        </div>
 
-          {/* Dynamic Visual Display Container */}
-          {activeVisual === 'fluid' ? (
-            <LiquidHoneyCanvas />
-          ) : (
-            <div className="relative w-72 h-72 sm:w-80 sm:h-80 mx-auto flex items-center justify-center rounded-2xl bg-black/60 border border-[#FF4C24]/30 backdrop-blur-md overflow-hidden p-6 shadow-2xl shadow-[#FF4C24]/20">
-              {/* Glowing ambient radial glow */}
-              <div className="absolute inset-0 bg-[#FF4C24]/20 blur-3xl rounded-full" />
-              
-              {/* 3D Chrome Avatar GIF (Direct from withhoney.com) */}
-              <img
-                src="/assets/honey-avatar.gif"
-                alt="Honey Kumar 3D Kinetic Avatar"
-                className="relative z-10 w-48 h-48 sm:w-56 sm:h-56 object-contain filter drop-shadow-[0_20px_35px_rgba(255,76,36,0.45)]"
-              />
-
-              {/* Holographic scanner line */}
-              <div className="absolute inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-[#FF4C24] to-transparent animate-pulse pointer-events-none top-1/2" />
-
-              {/* Corner HUD Markers */}
-              <div className="absolute top-2 left-2 text-[9px] font-mono text-[#FF4C24]">
-                SCANNER // CHROME_CORE
-              </div>
-              <div className="absolute bottom-2 right-2 text-[9px] font-mono text-[#A8A8A8]">
-                ORIGIN // WITHHONEY_3D
-              </div>
-            </div>
-          )}
-        </motion.div>
-
-        {/* Monumental Two-Tone Headline (Exact withhoney.com Style) */}
-        <motion.h1
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.2 }}
-          className="text-4xl sm:text-6xl md:text-8xl font-black tracking-tighter leading-[0.92] max-w-5xl font-sans uppercase"
-        >
-          <span className="text-[#F4F1EE]">Ship like a startup </span>
-          <span className="text-[#555555]">even with zero tolerance for bugs.</span>
-        </motion.h1>
+        {/* Monumental Two-Tone Headline (Exact withhoney.com Style & Typography) */}
+        <h1 className="text-4xl sm:text-6xl md:text-8xl lg:text-[104px] font-normal tracking-[-0.05em] leading-[0.92] max-w-6xl font-sans relative z-10 select-none animate-fade-in">
+          <span className="bg-gradient-to-tr from-[#7C7C7C] to-[#F4F1EE] bg-clip-text text-transparent">
+            Ship like a startup{' '}
+          </span>
+          <span className="text-[#555555]">
+            even with zero tolerance for bugs.
+          </span>
+        </h1>
 
         {/* Monospace Metadata Badges */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          className="mt-6 flex flex-wrap items-center justify-center gap-3 text-xs font-mono text-[#A8A8A8]"
-        >
-          <span className="px-3 py-1 rounded-full bg-[#151515] border border-white/10 text-[#F4F1EE]">
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3 text-xs font-mono text-[#A8A8A8] relative z-10 animate-fade-in">
+          <span className="px-3.5 py-1.5 rounded-full bg-[#151515] border border-white/10 text-[#F4F1EE]">
             HONEY KUMAR
           </span>
           <span className="text-[#414040]">///</span>
-          <span className="px-3 py-1 rounded-full bg-[#151515] border border-white/10 text-[#FF4C24]">
+          <span className="px-3.5 py-1.5 rounded-full bg-[#151515] border border-white/10 text-[#FF4C24]">
             URN: e26b07f0717
           </span>
           <span className="text-[#414040]">///</span>
-          <span className="px-3 py-1 rounded-full bg-[#151515] border border-white/10 text-[#999999]">
+          <span className="px-3.5 py-1.5 rounded-full bg-[#151515] border border-white/10 text-[#999999]">
             NST ADYPU · CSE (AI &amp; SYSTEMS)
           </span>
-        </motion.div>
+        </div>
 
         {/* Action Buttons */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.5 }}
-          className="mt-8 flex flex-wrap items-center justify-center gap-4"
-        >
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-4 relative z-10 animate-fade-in">
           <a
             href="#projects"
             onMouseEnter={() => sound.playHover()}
@@ -151,10 +101,10 @@ export const Hero: React.FC = () => {
             <GitPullRequest className="w-3.5 h-3.5 text-[#FF4C24]" />
             <span>10 S&amp;AI PRs (10 MARKS)</span>
           </a>
-        </motion.div>
+        </div>
 
         {/* Interactive Cyber Shell (Compact) */}
-        <div className="w-full max-w-3xl mt-12 text-left">
+        <div className="w-full max-w-3xl mt-12 text-left relative z-10">
           <CyberTerminal />
         </div>
 
@@ -186,3 +136,4 @@ export const Hero: React.FC = () => {
     </section>
   );
 };
+
