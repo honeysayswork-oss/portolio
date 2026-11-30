@@ -1,10 +1,14 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowDown, Code2, Sparkles, GitPullRequest, CheckCircle2, ChevronRight, Terminal, Award, Cpu, ArrowUpRight } from 'lucide-react';
+import { ArrowDown, Code2, Sparkles, GitPullRequest, CheckCircle2, ChevronRight, Terminal, Award, Cpu, ArrowUpRight, Flame, Droplets } from 'lucide-react';
 import { CyberTerminal } from './CyberTerminal';
+import { LiquidHoneyCanvas } from './LiquidHoneyCanvas';
+import { TopDripBar } from './TopDripBar';
 import { sound } from '../utils/audio';
 
 export const Hero: React.FC = () => {
+  const [activeVisual, setActiveVisual] = useState<'fluid' | 'sculpture'>('fluid');
+
   return (
     <section id="hero" className="relative min-h-screen flex flex-col justify-between pt-20 pb-12 bg-[#000000] text-white overflow-hidden">
       
@@ -16,43 +20,78 @@ export const Hero: React.FC = () => {
         </div>
       </div>
 
+      {/* Viscous Liquid Stalactite Hanging Drip Bar */}
+      <TopDripBar />
+
       {/* Main Center Stage */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full my-auto py-10 flex flex-col items-center text-center relative z-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full my-auto py-8 flex flex-col items-center text-center relative z-10">
         
-        {/* Central 3D Dripping Honeycomb Animation (Exact withhoney.com Video Asset) */}
+        {/* Central Kinetic Animation Stage */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
+          initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
-          className="relative mb-6 select-none flex flex-col items-center"
+          className="relative mb-6 select-none flex flex-col items-center w-full max-w-xl"
         >
-          {/* Ambient Cyber Light Ring */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#FF4C24]/20 via-[#F44849]/30 to-[#FF8A00]/20 blur-3xl rounded-full scale-150 pointer-events-none" />
-
-          {/* 3D Liquid Dripping Sculpture */}
-          <div className="relative w-48 h-48 sm:w-64 sm:h-64 flex items-center justify-center">
-            <video
-              autoPlay
-              loop
-              muted
-              playsInline
-              className="w-full h-full object-contain filter drop-shadow-[0_25px_50px_rgba(244,72,73,0.35)] mix-blend-screen"
+          {/* Mode Selector Pill */}
+          <div className="flex items-center gap-2 mb-4 p-1 rounded-full bg-[#111111] border border-white/10 text-[11px] font-mono">
+            <button
+              onClick={() => {
+                sound.playClick();
+                setActiveVisual('fluid');
+              }}
+              className={`px-3 py-1 rounded-full flex items-center gap-1.5 transition-all ${
+                activeVisual === 'fluid'
+                  ? 'bg-[#FF4C24] text-black font-bold shadow-md shadow-[#FF4C24]/30'
+                  : 'text-[#888888] hover:text-white'
+              }`}
             >
-              <source src="/assets/honeycomb-hero.webm" type="video/webm" />
-              <source src="https://framerusercontent.com/assets/yLuVmQngCSXfd0UdaLuBOt4SabU.webm" type="video/webm" />
-            </video>
-
-            {/* Futuristic Corner HUD Markers */}
-            <div className="absolute -top-2 -left-2 w-3 h-3 border-t-2 border-l-2 border-[#FF4C24]/60" />
-            <div className="absolute -top-2 -right-2 w-3 h-3 border-t-2 border-r-2 border-[#FF4C24]/60" />
-            <div className="absolute -bottom-2 -left-2 w-3 h-3 border-b-2 border-l-2 border-[#FF4C24]/60" />
-            <div className="absolute -bottom-2 -right-2 w-3 h-3 border-b-2 border-r-2 border-[#FF4C24]/60" />
-
-            {/* Ambient status pill */}
-            <div className="absolute -bottom-4 px-2.5 py-0.5 rounded-full bg-black/80 border border-[#FF4C24]/40 text-[9px] font-mono tracking-widest text-[#FF4C24] uppercase backdrop-blur-md">
-              CORE // DRIP_FLOW_ACTIVE
-            </div>
+              <Droplets className="w-3.5 h-3.5" />
+              <span>3D LIQUID HONEYCOMB ENGINE</span>
+            </button>
+            <button
+              onClick={() => {
+                sound.playClick();
+                setActiveVisual('sculpture');
+              }}
+              className={`px-3 py-1 rounded-full flex items-center gap-1.5 transition-all ${
+                activeVisual === 'sculpture'
+                  ? 'bg-[#FF4C24] text-black font-bold shadow-md shadow-[#FF4C24]/30'
+                  : 'text-[#888888] hover:text-white'
+              }`}
+            >
+              <Flame className="w-3.5 h-3.5" />
+              <span>CHROME 3D AVATAR</span>
+            </button>
           </div>
+
+          {/* Dynamic Visual Display Container */}
+          {activeVisual === 'fluid' ? (
+            <LiquidHoneyCanvas />
+          ) : (
+            <div className="relative w-72 h-72 sm:w-80 sm:h-80 mx-auto flex items-center justify-center rounded-2xl bg-black/60 border border-[#FF4C24]/30 backdrop-blur-md overflow-hidden p-6 shadow-2xl shadow-[#FF4C24]/20">
+              {/* Glowing ambient radial glow */}
+              <div className="absolute inset-0 bg-[#FF4C24]/20 blur-3xl rounded-full" />
+              
+              {/* 3D Chrome Avatar GIF (Direct from withhoney.com) */}
+              <img
+                src="/assets/honey-avatar.gif"
+                alt="Honey Kumar 3D Kinetic Avatar"
+                className="relative z-10 w-48 h-48 sm:w-56 sm:h-56 object-contain filter drop-shadow-[0_20px_35px_rgba(255,76,36,0.45)]"
+              />
+
+              {/* Holographic scanner line */}
+              <div className="absolute inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-[#FF4C24] to-transparent animate-pulse pointer-events-none top-1/2" />
+
+              {/* Corner HUD Markers */}
+              <div className="absolute top-2 left-2 text-[9px] font-mono text-[#FF4C24]">
+                SCANNER // CHROME_CORE
+              </div>
+              <div className="absolute bottom-2 right-2 text-[9px] font-mono text-[#A8A8A8]">
+                ORIGIN // WITHHONEY_3D
+              </div>
+            </div>
+          )}
         </motion.div>
 
         {/* Monumental Two-Tone Headline (Exact withhoney.com Style) */}
