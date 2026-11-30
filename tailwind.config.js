@@ -8,17 +8,25 @@ export default {
   theme: {
     extend: {
       colors: {
-        midnight: '#08090C',
-        charcoal: '#111318',
-        surface: '#161922',
-        borderGlow: 'rgba(255, 255, 255, 0.08)',
+        midnight: '#000000',
+        charcoal: '#0b0b0b',
+        surface: '#151515',
+        borderGlow: 'rgba(255, 255, 255, 0.10)',
         electric: '#70A5FF',
         cyberCyan: '#00E5FF',
         neonGreen: '#00FF66',
         neonPurple: '#A855F7',
+        honeyCoral: '#F44849',
+        honeyVermilion: '#FF4C24',
+        honeyDark: '#000000',
+        honeySurface: '#111111',
+        honeyCard: '#151515',
+        honeyOffWhite: '#F4F1EE',
+        honeyDim: '#6B6B6B',
+        honeyMuted: '#3D3D3D',
       },
       fontFamily: {
-        sans: ['Space Grotesk', 'Inter', 'system-ui', 'sans-serif'],
+        sans: ['Space Grotesk', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
         mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
       },
       animation: {
@@ -32,8 +40,8 @@ export default {
           '50%': { transform: 'translateY(-12px)' },
         },
         glow: {
-          '0%': { boxShadow: '0 0 15px rgba(112, 165, 255, 0.2)' },
-          '100%': { boxShadow: '0 0 35px rgba(0, 229, 255, 0.5)' },
+          '0%': { boxShadow: '0 0 15px rgba(244, 72, 73, 0.2)' },
+          '100%': { boxShadow: '0 0 35px rgba(255, 76, 36, 0.5)' },
         }
       }
     },

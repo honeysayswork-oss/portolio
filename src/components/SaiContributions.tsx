@@ -55,12 +55,15 @@ export const SaiContributions: React.FC = () => {
   };
 
   return (
-    <section id="sai-contributions" className="py-24 bg-[#0a0c10] relative overflow-hidden">
-      {/* Background Japanese Watermark & Lighting */}
-      <div className="absolute top-20 left-10 text-[10rem] font-bold text-white/[0.015] select-none pointer-events-none font-mono">
-        貢献記録
+    <section id="sai-contributions" className="py-24 bg-[#000000] relative overflow-hidden border-t border-white/10">
+      
+      {/* Top Numbered Header Rule (Exact withhoney.com Style) */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
+        <div className="flex items-center justify-between py-2 border-b border-white/10 text-xs font-mono text-[#6B6B6B]">
+          <span>[ 05 / 07 ]</span>
+          <span className="uppercase tracking-widest text-[#F4F1EE]">S&amp;AI OPEN SOURCE // 10/10 PULL REQUESTS</span>
+        </div>
       </div>
-      <div className="absolute -right-40 top-1/4 w-96 h-96 bg-indigo-600/10 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         

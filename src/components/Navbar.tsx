@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Github, Linkedin, Instagram, Menu, X, Terminal, ExternalLink, FileText, Volume2, VolumeX } from 'lucide-react';
+import { Github, Linkedin, Instagram, Menu, X, Terminal, ExternalLink, FileText, Volume2, VolumeX, ArrowUpRight } from 'lucide-react';
 import { sound } from '../utils/audio';
 
 interface NavbarProps {
@@ -14,7 +14,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 40);
+      setIsScrolled(window.scrollY > 30);
     };
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
@@ -26,117 +26,97 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
   };
 
   const navLinks = [
-    { name: 'Home', href: '#hero' },
-    { name: 'About', href: '#about' },
-    { name: 'Skills', href: '#skills' },
+    { name: 'ABOUT', href: '#about' },
+    { name: 'PROJECTS', href: '#projects' },
     { name: 'S&AI PRs', href: '#sai-contributions' },
-    { name: 'Projects', href: '#projects' },
-    { name: 'Experience', href: '#experience' },
-    { name: 'Services', href: '#services' },
-    { name: 'Contact', href: '#contact' },
+    { name: 'RULES', href: '#rules' },
+    { name: 'CONTACT', href: '#contact' },
   ];
 
   return (
-    <header className="fixed top-4 left-0 right-0 z-40 px-4 md:px-8 max-w-7xl mx-auto">
-      <motion.nav
-        initial={{ y: -20, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.5 }}
-        className={`flex items-center justify-between px-5 py-3 rounded-2xl transition-all duration-300 ${
-          isScrolled
-            ? 'glass-panel shadow-[0_8px_32px_rgba(0,0,0,0.6)] border-white/10 bg-[#0d1017]/90 backdrop-blur-xl'
-            : 'bg-charcoal/40 backdrop-blur-md border border-white/5'
-        }`}
-      >
-        {/* Logo */}
+    <header className="fixed top-0 left-0 right-0 z-40 bg-[#000000]/80 backdrop-blur-md border-b border-white/10 transition-all duration-300">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between">
+        
+        {/* Left: Stacked Wordmark (Exact withhoney.com Style) */}
         <a 
           href="#hero" 
           onMouseEnter={() => sound.playHover()}
-          className="flex items-center gap-2.5 group cursor-pointer"
+          className="flex flex-col group cursor-pointer"
         >
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-electric via-cyberCyan to-indigo-600 flex items-center justify-center text-midnight font-bold text-sm shadow-[0_0_15px_rgba(112,165,255,0.4)] group-hover:scale-105 transition-transform">
-            HK
-          </div>
-          <span className="font-mono font-bold tracking-tight text-white group-hover:text-electric transition-colors">
-            HONEY<span className="text-cyberCyan">.DEV</span>
+          <span className="font-sans font-black tracking-tighter text-white text-base sm:text-lg leading-none group-hover:text-[#F44849] transition-colors">
+            HONEY—
+          </span>
+          <span className="font-mono text-[10px] text-[#6B6B6B] leading-none mt-0.5">
+            ©2026
           </span>
         </a>
 
-        {/* Desktop Nav Items */}
-        <div className="hidden lg:flex items-center gap-1 text-xs font-medium text-zinc-300">
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              onMouseEnter={() => sound.playHover()}
-              className={`px-3 py-1.5 rounded-lg hover:text-white hover:bg-white/5 transition-all ${
-                link.name.includes('S&AI')
-                  ? 'text-cyberCyan font-semibold bg-cyberCyan/10 border border-cyberCyan/20 hover:bg-cyberCyan/20'
-                  : ''
-              }`}
-            >
-              {link.name}
-            </a>
-          ))}
-        </div>
-
-        {/* Social Icons, Sound Toggle & Resume CTA */}
-        <div className="hidden sm:flex items-center gap-2.5">
-          {/* Sound FX Toggle */}
-          <button
-            onClick={toggleSound}
+        {/* Center: Monospace Nav Links with Tiny Circular Status Dots */}
+        <div className="hidden md:flex items-center gap-6 text-xs font-mono text-[#A8A8A8]">
+          <a
+            href="mailto:honeysayswork@gmail.com"
             onMouseEnter={() => sound.playHover()}
-            className={`p-2 rounded-xl text-xs font-mono transition-all flex items-center gap-1.5 cursor-pointer border ${
-              soundEnabled
-                ? 'bg-blue-500/10 border-blue-500/30 text-blue-400 shadow-[0_0_10px_rgba(112,165,255,0.2)]'
-                : 'bg-white/5 border-white/10 text-zinc-400 hover:text-white'
-            }`}
-            title={soundEnabled ? 'Disable Cyber Sound FX' : 'Enable Cyber Sound FX'}
+            className="hover:text-white transition-colors flex items-center gap-1.5"
           >
-            {soundEnabled ? (
-              <>
-                <Volume2 className="w-3.5 h-3.5 text-blue-400 animate-pulse" />
-                <span className="text-[10px] hidden xl:inline">SFX: ON</span>
-              </>
-            ) : (
-              <>
-                <VolumeX className="w-3.5 h-3.5" />
-                <span className="text-[10px] hidden xl:inline">SFX: OFF</span>
-              </>
-            )}
-          </button>
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            <span>HONEYSAYSWORK@GMAIL.COM</span>
+          </a>
 
           <a
             href="https://github.com/honeysayswork-oss"
             target="_blank"
             rel="noopener noreferrer"
             onMouseEnter={() => sound.playHover()}
-            className="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-white/5 transition-colors"
-            title="GitHub Profile"
+            className="hover:text-white transition-colors flex items-center gap-1"
           >
-            <Github className="w-4 h-4" />
+            <span>GITHUB</span>
+            <ArrowUpRight className="w-3 h-3 opacity-60" />
           </a>
+
           <a
             href="https://www.linkedin.com/in/honey-kumar-87ba15395/"
             target="_blank"
             rel="noopener noreferrer"
             onMouseEnter={() => sound.playHover()}
-            className="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-white/5 transition-colors"
-            title="LinkedIn Profile"
+            className="hover:text-white transition-colors flex items-center gap-1"
           >
-            <Linkedin className="w-4 h-4" />
+            <span>LINKEDIN</span>
+            <ArrowUpRight className="w-3 h-3 opacity-60" />
           </a>
-          <a
-            href="https://www.instagram.com/honeybun.hi/"
-            target="_blank"
-            rel="noopener noreferrer"
-            onMouseEnter={() => sound.playHover()}
-            className="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-white/5 transition-colors"
-            title="Instagram Profile"
-          >
-            <Instagram className="w-4 h-4" />
-          </a>
+        </div>
 
+        {/* Right: Sound Toggle + Coral-Red Solid CTA Pill (Exact withhoney.com Style!) */}
+        <div className="flex items-center gap-3">
+          
+          {/* Sound Toggle */}
+          <button
+            onClick={toggleSound}
+            onMouseEnter={() => sound.playHover()}
+            className="p-1.5 rounded-lg text-xs font-mono transition-all text-[#6B6B6B] hover:text-white cursor-pointer"
+            title={soundEnabled ? 'Disable SFX' : 'Enable SFX'}
+          >
+            {soundEnabled ? (
+              <Volume2 className="w-4 h-4 text-[#F44849]" />
+            ) : (
+              <VolumeX className="w-4 h-4" />
+            )}
+          </button>
+
+          {/* Quick Nav Anchors */}
+          <div className="hidden lg:flex items-center gap-4 text-xs font-mono text-[#888888]">
+            {navLinks.map((link) => (
+              <a
+                key={link.name}
+                href={link.href}
+                onMouseEnter={() => sound.playHover()}
+                className="hover:text-white transition-colors"
+              >
+                {link.name}
+              </a>
+            ))}
+          </div>
+
+          {/* Solid Coral Red Pill CTA */}
           {onOpenResume && (
             <button
               onClick={() => {
@@ -144,102 +124,63 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
                 onOpenResume();
               }}
               onMouseEnter={() => sound.playHover()}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-300 hover:text-white text-xs font-medium transition-all cursor-pointer"
+              className="inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-[#F44849] hover:bg-[#FF4C24] text-black font-mono font-bold text-xs uppercase tracking-wider transition-all shadow-md shadow-[#F44849]/20 cursor-pointer"
             >
-              <FileText className="w-3.5 h-3.5 text-blue-400" />
-              <span>Resume</span>
+              <span>RESUME ↗</span>
             </button>
           )}
 
-          <a
-            href="#contact"
-            onMouseEnter={() => sound.playHover()}
-            className="hidden md:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-electric/15 hover:bg-electric/25 border border-electric/30 text-electric text-xs font-medium transition-all hover:scale-105 active:scale-95"
+          {/* Mobile Menu Button */}
+          <button
+            onClick={() => {
+              sound.playClick();
+              setMobileMenuOpen(!mobileMenuOpen);
+            }}
+            className="p-1.5 text-zinc-400 hover:text-white md:hidden cursor-pointer"
+            aria-label="Toggle Navigation"
           >
-            Let's Talk
-          </a>
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+
         </div>
 
-        {/* Mobile Menu Button */}
-        <button
-          onClick={() => {
-            sound.playClick();
-            setMobileMenuOpen(!mobileMenuOpen);
-          }}
-          className="p-2 rounded-lg text-zinc-400 hover:text-white lg:hidden cursor-pointer"
-          aria-label="Toggle Navigation"
-        >
-          {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-        </button>
-      </motion.nav>
+      </div>
 
-      {/* Mobile Menu Drawer */}
+      {/* Mobile Drawer */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -10, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -10, scale: 0.98 }}
-            transition={{ duration: 0.2 }}
-            className="lg:hidden mt-2 p-4 rounded-2xl glass-panel border border-white/10 shadow-2xl flex flex-col gap-2 bg-[#0d1017]/95 backdrop-blur-xl"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            className="md:hidden bg-black/95 border-b border-white/10 px-6 py-4 space-y-3 font-mono text-xs"
           >
             {navLinks.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className={`px-4 py-2.5 rounded-xl text-sm transition-all ${
-                  link.name.includes('S&AI')
-                    ? 'text-cyberCyan font-semibold bg-cyberCyan/10 border border-cyberCyan/20'
-                    : 'text-zinc-300 hover:text-white hover:bg-white/5'
-                }`}
+                className="block text-[#CCCCCC] hover:text-white py-1"
               >
                 {link.name}
               </a>
             ))}
 
-            {onOpenResume && (
-              <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onOpenResume();
-                }}
-                className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium bg-blue-600/20 text-blue-300 border border-blue-500/30"
-              >
-                <FileText className="w-4 h-4" />
-                <span>View Resume</span>
-              </button>
-            )}
-
-            <div className="flex items-center justify-around pt-3 mt-2 border-t border-white/10">
-              <a
-                href="https://github.com/honeysayswork-oss"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-1.5 text-xs text-zinc-400 hover:text-white"
-              >
-                <Github className="w-4 h-4" /> GitHub
+            <div className="pt-3 border-t border-white/10 flex items-center justify-between text-[#6B6B6B]">
+              <a href="https://github.com/honeysayswork-oss" target="_blank" rel="noopener noreferrer" className="hover:text-white">
+                GITHUB
               </a>
-              <a
-                href="https://www.linkedin.com/in/honey-kumar-87ba15395/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-1.5 text-xs text-zinc-400 hover:text-white"
-              >
-                <Linkedin className="w-4 h-4" /> LinkedIn
+              <a href="https://www.linkedin.com/in/honey-kumar-87ba15395/" target="_blank" rel="noopener noreferrer" className="hover:text-white">
+                LINKEDIN
               </a>
-              <a
-                href="https://www.instagram.com/honeybun.hi/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-1.5 text-xs text-zinc-400 hover:text-white"
-              >
-                <Instagram className="w-4 h-4" /> Instagram
+              <a href="mailto:honeysayswork@gmail.com" className="hover:text-white">
+                EMAIL
               </a>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
+
     </header>
   );
 };
