@@ -19,37 +19,39 @@ export const Hero: React.FC = () => {
       {/* Main Center Stage */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full my-auto py-10 flex flex-col items-center text-center relative z-10">
         
-        {/* Central 3D Honeycomb Liquid Core Sculpture (Exact withhoney.com Aesthetic) */}
+        {/* Central 3D Dripping Honeycomb Animation (Exact withhoney.com Video Asset) */}
         <motion.div
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
-          className="relative mb-6 select-none"
+          className="relative mb-6 select-none flex flex-col items-center"
         >
-          {/* Glowing Ambient Behind Center */}
-          <div className="absolute inset-0 bg-[#FF4C24]/15 blur-3xl rounded-full scale-125 pointer-events-none" />
+          {/* Ambient Cyber Light Ring */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#FF4C24]/20 via-[#F44849]/30 to-[#FF8A00]/20 blur-3xl rounded-full scale-150 pointer-events-none" />
 
-          {/* Cyber Honeycomb Hexagon Matrix */}
-          <div className="relative w-44 h-44 sm:w-56 sm:h-56 mx-auto flex items-center justify-center">
-            <svg viewBox="0 0 200 200" className="w-full h-full filter drop-shadow-[0_15px_30px_rgba(0,0,0,0.9)]">
-              {/* Outer Glowing Hexagon */}
-              <polygon 
-                points="100,10 180,55 180,145 100,190 20,145 20,55" 
-                fill="#0D0D0D" 
-                stroke="#FF4C24" 
-                strokeWidth="2"
-                strokeOpacity="0.6"
-              />
-              
-              {/* Inner Mesh Cells */}
-              <polygon points="100,30 160,65 160,135 100,170 40,135 40,65" fill="#151515" stroke="rgba(255,255,255,0.1)" strokeWidth="1" />
-              <polygon points="100,50 140,73 140,127 100,150 60,127 60,73" fill="#1C1C1C" stroke="#F44849" strokeWidth="1.5" strokeOpacity="0.8" />
-              <circle cx="100" cy="100" r="18" fill="#FF4C24" className="animate-pulse" />
-              <circle cx="100" cy="100" r="8" fill="#FFFFFF" />
+          {/* 3D Liquid Dripping Sculpture */}
+          <div className="relative w-48 h-48 sm:w-64 sm:h-64 flex items-center justify-center">
+            <video
+              autoPlay
+              loop
+              muted
+              playsInline
+              className="w-full h-full object-contain filter drop-shadow-[0_25px_50px_rgba(244,72,73,0.35)] mix-blend-screen"
+            >
+              <source src="/assets/honeycomb-hero.webm" type="video/webm" />
+              <source src="https://framerusercontent.com/assets/yLuVmQngCSXfd0UdaLuBOt4SabU.webm" type="video/webm" />
+            </video>
 
-              {/* Liquid Drip Highlight */}
-              <line x1="100" y1="0" x2="100" y2="10" stroke="#FF4C24" strokeWidth="3" strokeLinecap="round" />
-            </svg>
+            {/* Futuristic Corner HUD Markers */}
+            <div className="absolute -top-2 -left-2 w-3 h-3 border-t-2 border-l-2 border-[#FF4C24]/60" />
+            <div className="absolute -top-2 -right-2 w-3 h-3 border-t-2 border-r-2 border-[#FF4C24]/60" />
+            <div className="absolute -bottom-2 -left-2 w-3 h-3 border-b-2 border-l-2 border-[#FF4C24]/60" />
+            <div className="absolute -bottom-2 -right-2 w-3 h-3 border-b-2 border-r-2 border-[#FF4C24]/60" />
+
+            {/* Ambient status pill */}
+            <div className="absolute -bottom-4 px-2.5 py-0.5 rounded-full bg-black/80 border border-[#FF4C24]/40 text-[9px] font-mono tracking-widest text-[#FF4C24] uppercase backdrop-blur-md">
+              CORE // DRIP_FLOW_ACTIVE
+            </div>
           </div>
         </motion.div>
 
